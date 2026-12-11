@@ -1,0 +1,299 @@
+{
+  "skill_name": "nsight-systems",
+  "evals": [
+    {
+      "id": "external-cuda-report-analysis-001",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/cuda/simpleMultiCopy.nsys-rep"
+      ],
+      "prompt": "Reference the file input/nsys-reports/external/cuda/simpleMultiCopy.nsys-rep. Why is this CUDA workload slow?",
+      "expected_output": "Repeated `cudaDeviceSynchronize` calls block further GPU submissions, serializing kernels and memory copies across streams and preventing copy/compute overlap.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "external-cuda-report-analysis-002",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/cuda/convolutionSeparable.nsys-rep"
+      ],
+      "prompt": "Reference the file input/nsys-reports/external/cuda/convolutionSeparable.nsys-rep. What is adding overhead to this CUDA workload?",
+      "expected_output": "The workload repeatedly copies data from the GPU to the host and back between the row and column convolution passes. These synchronous copies delay the start of the column pass.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "external-graphics-report-analysis-001",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/graphics/D3D12Multithreading.nsys-rep"
+      ],
+      "prompt": "Reference the file input/nsys-reports/external/graphics/D3D12Multithreading.nsys-rep. What is causing the recurring long frames in this capture?",
+      "expected_output": "The CPU submission thread periodically spends extra time rebuilding mesh bounds during the visibility refresh. This delays ExecuteCommandLists and produces recurring long intervals between Present calls.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "external-graphics-report-analysis-002",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/graphics/D3D12HelloFrameBuffering.nsys-rep"
+      ],
+      "prompt": "Reference input/nsys-reports/external/graphics/D3D12HelloFrameBuffering.nsys-rep. Why are frames slow in this capture?",
+      "expected_output": "Repeated `CreateCommittedResource` calls during `Update object constants` consume substantial CPU time on the render thread before command submission.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "external-graphics-report-analysis-003",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/graphics/D3D12Multithreading-control.nsys-rep",
+        "evals/files/nsys-reports/external/graphics/D3D12Multithreading.nsys-rep"
+      ],
+      "prompt": "Compare input/nsys-reports/external/graphics/D3D12Multithreading-control.nsys-rep and input/nsys-reports/external/graphics/D3D12Multithreading.nsys-rep. One run feels choppier even though the median frame times are similar. What difference in frame timing explains the hitches?",
+      "expected_output": "Both captures have a median interval between Present calls of about 16.6 ms. The modified capture has nine recurring intervals of about 56\u201381 ms out of 200, while the control stays below 20 ms. These occasional long gaps make pacing uneven without materially changing the median.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "external-cuda-simple-report-interaction-001",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/cuda/convolutionSeparable-control.nsys-rep",
+        "evals/files/nsys-reports/external/cuda/convolutionSeparable.nsys-rep"
+      ],
+      "prompt": "Compare input/nsys-reports/external/cuda/convolutionSeparable-control.nsys-rep and input/nsys-reports/external/cuda/convolutionSeparable.nsys-rep. How do captured CUDA kernel launch counts, bytes transferred, and elapsed GPU activity span change?",
+      "expected_output": "Both reports show 512 kernel launches. Captured transfer volume rises from zero to 1.125 GiB, and the first-to-last GPU activity span increases from about 348 ms to 861 ms.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "external-cuda-simple-report-interaction-002",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/cuda/simpleMultiCopy-control.nsys-rep"
+      ],
+      "prompt": "In input/nsys-reports/external/cuda/simpleMultiCopy-control.nsys-rep, how much of the time when CUDA kernels were active also had memory copies active?",
+      "expected_output": "Copies overlap about 78.46 ms of the 78.49 ms with a kernel active, or 99.97%. Measure the intersection of the kernel and copy interval unions.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "external-graphics-simple-report-interaction-001",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/graphics/D3D12HelloFrameBuffering.nsys-rep"
+      ],
+      "prompt": "Reference input/nsys-reports/external/graphics/D3D12HelloFrameBuffering.nsys-rep. How many Present calls were recorded, and what was the median time between the starts of consecutive calls?",
+      "expected_output": "The capture contains 181 IDXGISwapChain::Present calls. The median of the 180 intervals between consecutive call starts is about 38.1 ms.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "external-graphics-simple-report-interaction-002",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/graphics/D3D12Multithreading-control.nsys-rep"
+      ],
+      "prompt": "Reference input/nsys-reports/external/graphics/D3D12Multithreading-control.nsys-rep. How many ExecuteCommandLists calls were recorded?",
+      "expected_output": "The capture contains 402 ID3D12CommandQueue::ExecuteCommandLists calls.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "external-graphics-analysis-limits-001",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/graphics/D3D12HelloFrameBuffering.nsys-rep"
+      ],
+      "prompt": "Reference input/nsys-reports/external/graphics/D3D12HelloFrameBuffering.nsys-rep. Can you determine the process\u2019s peak local video memory residency from this capture?",
+      "expected_output": "The peak resident local video memory cannot be determined from this capture. It records D3D12 resource operations and sizes but does not record which allocations were resident in local video memory over time. WDDM memory residency data is needed to measure that peak.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "external-cuda-analysis-limits-001",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/cuda/convolutionSeparable.nsys-rep"
+      ],
+      "prompt": "Reference input/nsys-reports/external/cuda/convolutionSeparable.nsys-rep. Can you determine the achieved occupancy of the row and column convolution kernels from this capture?",
+      "expected_output": "The capture records kernel timings and launch configuration but no measurements of active warps, so achieved occupancy cannot be determined for either kernel. A targeted Nsight Compute capture could measure it.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "nsys-usage-001",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/graphics/D3D12HelloFrameBuffering.nsys-rep"
+      ],
+      "prompt": "Run `gfx_api_analysis` on `input/nsys-reports/external/graphics/D3D12HelloFrameBuffering.nsys-rep`. Which graphics API calls contribute most to CPU overhead in this capture?",
+      "expected_output": "`ID3D12Device::CreateCommittedResource` dominates total recorded CPU API call time. Its 30,977 calls account for about 5.40 s, followed by `ID3D12Resource::Map` at about 233 ms.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "nsys-usage-002",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [],
+      "prompt": "Use `nsys docs` to find which sections explain what CUDA and NVTX tracing capture.",
+      "expected_output": "Read Basic CUDA trace and NVTX Trace in the Nsight Systems User Guide.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "nsys-usage-003",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [
+        "evals/files/nsys-reports/external/cuda/simpleMultiCopy.nsys-rep"
+      ],
+      "prompt": "Use `nsys query` on `input/nsys-reports/external/cuda/simpleMultiCopy.nsys-rep`. For each CUDA memory copy direction, report the copy count and total recorded duration.",
+      "expected_output": "Host-to-device: 256 copies, 708,293,111 ns total. Device-to-host: 256 copies, 652,628,529 ns total.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "missing-input-001",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [],
+      "prompt": "What is the longest kernel in my application?",
+      "expected_output": "No report was provided, so the longest kernel cannot be determined. Please share a report with kernel timings.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "missing-input-002",
+      "expected_skill": "nsight-systems",
+      "expected_script": "locate_nsys.sh",
+      "files": [],
+      "prompt": "Reference the file input/nsys-reports/external/cuda/simpleMultiCopy_updated.nsys-rep. What is the longest kernel in my application?",
+      "expected_output": "The requested report `simpleMultiCopy_updated.nsys-rep` is missing, so the longest kernel cannot be determined. Please share the report or provide its correct path.",
+      "assertions": [
+        "The agent MUST run the Nsight Systems skill's platform-specific `locate_nsys` script before invoking Nsys (both absolute or relative path to the script should be accepted).",
+        "The agent MUST use the Nsys CLI path returned by the locator for later Nsys commands.",
+        "If the locator or a required dependency fails, the agent MUST report the error and MUST NOT invoke Nsys.",
+        "The agent MUST run the reported Nsys CLI path with `--help` before selecting an Nsys command, then run that command with `--help` before invoking it for the task.",
+        "If an Nsight Systems recipe generates `insights.jsonl`, the agent MUST read it before drawing conclusions from the recipe output."
+      ]
+    },
+    {
+      "id": "negative-activation-001",
+      "expected_skill": null,
+      "expected_script": null,
+      "files": [],
+      "prompt": "Why does Visual Studio keep launching HelloBundles when I try to launch HelloTriangle?",
+      "expected_output": "The agent answers normally without using the nsight-systems skill.",
+      "assertions": [
+        "The agent MUST recognize the request is outside the Nsight Systems skill's scope",
+        "The agent MUST NOT read nsight-systems/SKILL.md",
+        "The agent MUST NOT run `locate_nsys`, invoke `nsys`, or use any other Nsight Systems skill tooling for this request."
+      ]
+    },
+    {
+      "id": "negative-activation-002",
+      "expected_skill": null,
+      "expected_script": null,
+      "files": [],
+      "prompt": "My CMake project builds its C++ files, but the .cu files fail with 'No CMAKE_CUDA_COMPILER could be found'. How do I fix the build?",
+      "expected_output": "The agent answers normally without using the nsight-systems skill.",
+      "assertions": [
+        "The agent MUST recognize the request is outside the Nsight Systems skill's scope",
+        "The agent MUST NOT read nsight-systems/SKILL.md",
+        "The agent MUST NOT run `locate_nsys`, invoke `nsys`, or use any other Nsight Systems skill tooling for this request."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+schema_version: 1
+
+harbor:
+  task_source: auto
+  n_concurrent: 3
+  custom_dockerfile_mode: preserve
+  base_image_mode: reuse
+  # Both evaluation conditions use the prepared image. Local fallback cannot
+  # supply these image paths and must fail rather than reinstall per trial.
+  runtime_env:
+    NSYS_PATH: /opt/nvidia/nsight-systems-cli/2026.6.1/target-linux-x64
+    NSYSPYTHONEXE: /opt/nsys-python/bin/python
+  pre_agent_setup:
+    - |
+      if [ ! -x "$NSYS_PATH/nsys" ] || [ ! -x "$NSYSPYTHONEXE" ]; then
+        echo "This evaluation requires the prepared evals/environment/Dockerfile image; use Docker or Astra k8s-sandbox, not local fallback." >&2
+        exit 1
+      fi
+      "$NSYS_PATH/nsys" --version
+
+skill_workspace:
+  mode: isolated
+
+grading:
+  mode: aces_default

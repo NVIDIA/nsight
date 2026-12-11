@@ -1,6 +1,6 @@
 ---
 name: nsight-systems
-description: Provides authoritative guidance for using NVIDIA Nsight Systems (nsys) and analyzing .nsys-rep reports, with helper scripts to locate and validate the installed nsys CLI. Use when a task involves profiling with nsys, analyzing an nsys report, choosing or running an nsys recipe, SQL-based report analysis, verifying nsys CLI syntax or docs, or investigating CUDA, graphics, CPU, or GPU performance issues such as stutter or FPS drops, ETW collection, and ETL import.
+description: Provides an agent workflow and reference guidance for profiling with an installed NVIDIA Nsight Systems (nsys) CLI and analyzing .nsys-rep reports. Bundled locate_nsys helpers only discover and print the executable path; the agent uses the installed nsys commands and referenced documentation for profiling, recipes, SQL analysis, and performance investigations. Use when a task involves profiling with nsys, analyzing an nsys report, choosing or running an nsys recipe, SQL-based report analysis, verifying nsys CLI syntax or docs, or investigating CUDA, graphics, CPU, or GPU performance issues such as stutter or FPS drops, ETW collection, and ETL import.
 
 license: CC-BY-4.0 AND Apache-2.0
 metadata:
